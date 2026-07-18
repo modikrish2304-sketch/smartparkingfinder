@@ -31,6 +31,8 @@ const parkingLots = [
   { id: 10, name: 'Airport Parking', city: 'Ahmedabad', area: 'Airport Road', state: 'Gujarat', coords: [23.0735, 72.6350], available: 8, total: 42, price: '₹65/hr', address: 'Sardar Patel Airport', phone: '+91 79 5544 3322' },
   { id: 11, name: 'Satellite Market Parking', city: 'Ahmedabad', area: 'Satellite', state: 'Gujarat', coords: [23.0514, 72.5289], available: 4, total: 22, price: '₹48/hr', address: 'Satellite Market Complex', phone: '+91 79 6677 8899' },
   { id: 12, name: 'Navrangpura Parking', city: 'Ahmedabad', area: 'Navrangpura', state: 'Gujarat', coords: [23.0270, 72.5530], available: 6, total: 20, price: '₹40/hr', address: 'Navrangpura Police Station', phone: '+91 79 1122 3344' },
+  { id: 13, name: "Alpha One Mall Parking", city: "Ahmedabad", area: "Vastrapur", state: "Gujarat", coords: [23.0397, 72.5312], available: 55, total: 300, price: "₹30/hr", address: "Ahmedabad One Mall, Vastrapur", phone: "+91 79 4000 1005"},
+
 ];
 
 const cityCenters = {
