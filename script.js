@@ -34,6 +34,17 @@ const parkingLots = [
   { id: 13, name: "Alpha One Mall Parking", city: "Ahmedabad", area: "Vastrapur", state: "Gujarat", coords: [23.0397, 72.5312], available: 55, total: 300, price: "₹30/hr", address: "Ahmedabad One Mall, Vastrapur", phone: "+91 79 4000 1005"},
   { id: 14, name: "Science City Parking", city: "Ahmedabad", area: "Science City", state: "Gujarat", coords: [23.0746, 72.502], available: 75, total: 250, price: "₹30/hr", address: "Science City Main Gate", phone: "+91 79 4000 1010"},
   { id: 15, name: "GMDC Ground Parking", city: "Ahmedabad", area: "University Road", state: "Gujarat", coords: [23.0396, 72.566], available: 30, total: 100, price: "₹40/hr", address: "GMDC Ground, University Road", phone: "+91 79 4000 1012"},
+  { id: 16, name: "Palladium Mall Parking", city: "Ahmedabad", area: "Thaltej", state: "Gujarat", coords: [23.0645, 72.5221], available: 80, total: 300, price: "₹50/hr", address: "Palladium Ahmedabad", phone: "+91 79 4000 1015"},
+  { id: 19, name: "Motera Stadium Parking", city: "Ahmedabad", area: "Motera", state: "Gujarat", coords: [23.0918, 72.5977], available: 300, total: 1000, price: "₹100/hr", address: "Narendra Modi Stadium", phone: "+91 79 4000 1019"},
+  { id: 20, name: "Nikol Parking", city: "Ahmedabad", area: "Nikol", state: "Gujarat", coords: [23.0446, 72.6683], available: 28, total: 90, price: "₹30/hr", address: "Nikol Circle", phone: "+91 79 4000 1021" },
+  { id: 21, name: "Bopal Parking", city: "Ahmedabad", area: "Bopal", state: "Gujarat", coords: [23.0243, 72.5301], available: 18, total: 70, price: "₹40/hr", address: "Bopal Cross Road", phone: "+91 79 4000 1023" },
+  { id: 22, name: "South Bopal Parking", city: "Ahmedabad", area: "South Bopal", state: "Gujarat", coords: [23.0206, 72.4687], available: 20, total: 80, price: "₹40/hr", address: "South Bopal Main Road", phone: "+91 79 4000 1024"},
+  { id: 23, name: "Gota Parking" ,city: "Ahmedabad", area: "Gota", state: "Gujarat", coords: [23.1138, 72.5412], available: 24, total: 90, price: "₹30/hr", address: "Gota Cross Road", phone: "+91 79 4000 1025"},
+  { id: 24, name: "Vastral Parking", city: "Ahmedabad", area: "Vastral", state: "Gujarat", coords: [22.9968, 72.6713], available: 26, total: 90, price: "₹30/hr", address: "Vastral Lake", phone: "+91 79 4000 1026" },
+  { id: 25, name: "Prahlad Nagar Parking", city: "Ahmedabad", area: "Prahlad Nagar", state: "Gujarat", coords: [23.0109, 72.5101], available: 36, total: 120, price: "₹50/hr", address: "Prahlad Nagar Garden", phone: "+91 79 4000 1027"},
+  { id: 26, name: "Shivranjani Parking", city: "Ahmedabad", area: "Satellite", state: "Gujarat", coords: [23.0243, 72.5312], available: 18, total: 60, price: "₹40/hr", address: "Shivranjani Cross Road", phone: "+91 79 4000 1028"},
+  { id: 27, name: "Nehru Bridge Parking", city: "Ahmedabad", area: "Ashram Road", state: "Gujarat", coords: [23.0265, 72.5715], available: 22, total: 80, price: "₹40/hr", address: "Near Nehru Bridge", phone: "+91 79 4000 1029"},
+  { id: 28, name: "RTO Circle Parking", city: "Ahmedabad", area: "RTO Circle", state: "Gujarat", coords: [23.0687, 72.5819], available: 16, total: 55, price: "₹30/hr", address: "RTO Circle", phone: "+91 79 4000 1030"}
 ];
 
 const cityCenters = {
