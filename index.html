@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Parking Finder — Find. Book. Park.</title>
+<meta name="description" content="Smart Parking Finder helps drivers in Indian cities locate, book and navigate to available parking slots in real time.">
+
+<!-- Fonts: Space Grotesk (display) + Inter (body) + JetBrains Mono (data/slot readouts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PRE-LOADER GRID BACKDROP (decorative, purely CSS) ============ -->
+<div class="grid-noise" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark"><i class="fa-solid fa-square-parking"></i></span>
+      <span class="brand-text">Smart<em>Parking</em></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#problems" class="nav-link">Problems</a>
+      <a href="#solution" class="nav-link">Solution</a>
+      <a href="#find-parking" class="nav-link">Find Parking</a>
+      <a href="#dashboard" class="nav-link">Dashboard</a>
+      <a href="#benefits" class="nav-link">Benefits</a>
+      <a href="#future" class="nav-link">Future</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode" title="Toggle theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. HOME / HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=1800&q=70" alt="Aerial view of a busy multi-level parking structure" loading="eager">
+    <div class="hero-overlay"></div>
+    <!-- Signature element: animated slot-grid, echoed again in Dashboard -->
+    <div class="slot-grid" id="heroSlotGrid" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow"><span class="pulse-dot"></span> Live across 7 Indian cities</p>
+    <h1>Smart Parking Finder</h1>
+    <p class="hero-sub">India loses millions of hours every year to drivers circling the block for a single empty spot. Smart Parking Finder shows you real&#8209;time slot availability, lets you book ahead, and routes you straight to your space — before you even leave home.</p>
+
+    <div class="hero-cta">
+      <a href="#find-parking" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass-location"></i> Find Parking</a>
+      <a href="#about" class="btn btn-ghost">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <div class="hero-stats" id="counters">
+      <div class="stat">
+        <span class="stat-num" data-target="18420" data-suffix="+">0</span>
+        <span class="stat-label">Available Slots</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-target="52300" data-suffix="+">0</span>
+        <span class="stat-label">Registered Users</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-target="7">0</span>
+        <span class="stat-label">Cities Covered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-target="94750" data-suffix="+">0</span>
+        <span class="stat-label">Successful Bookings</span>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll to next section"><i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<!-- ============ 2. ABOUT PROJECT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="section-eyebrow">01 — About the project</p>
+    <h2 class="section-title">A sensor for every space, a spot for every driver</h2>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <h3>What is Smart Parking Finder?</h3>
+        <p>Smart Parking Finder is a web platform that turns scattered, invisible parking supply into a searchable map. Instead of guessing whether a street, mall or complex has room, drivers see live counts of open slots and reserve one in a few taps.</p>
+
+        <h3>Why is it needed?</h3>
+        <p>Indian cities are adding vehicles faster than they are adding parking. In dense areas like markets, hospitals and railway stations, drivers routinely spend 15–20 minutes hunting for a legal spot — time that adds directly to traffic, fuel bills and stress.</p>
+
+        <h3>How the website solves it</h3>
+        <p>By aggregating slot data from parking operators into one search-and-book interface, the platform matches demand to supply in real time, spreads vehicles across underused lots, and gives city planners a clearer picture of where capacity is actually needed.</p>
+      </div>
+
+      <div class="about-side">
+        <div class="glass-card mission-card">
+          <i class="fa-solid fa-bullseye"></i>
+          <h4>Mission</h4>
+          <p>Make finding a legal parking spot in an Indian city as fast as finding a cab.</p>
+        </div>
+        <div class="glass-card vision-card">
+          <i class="fa-solid fa-city"></i>
+          <h4>Vision</h4>
+          <p>A future where every city block reports its parking status the way it reports its weather — openly, and in real time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. PROBLEMS IN INDIA ============ -->
+<section class="section section-alt" id="problems">
+  <div class="container">
+    <p class="section-eyebrow">02 — The problem</p>
+    <h2 class="section-title">What parking chaos actually costs a city</h2>
+    <p class="section-lede">Eight compounding problems, all rooted in the same gap: nobody can see where the empty spaces are.</p>
+
+    <div class="problem-grid">
+      <div class="problem-card"><i class="fa-solid fa-car-burst"></i><h4>Traffic Congestion</h4><p>Vehicles searching for parking clog already narrow streets, slowing everyone behind them.</p></div>
+      <div class="problem-card"><i class="fa-solid fa-gas-pump"></i><h4>Fuel Wastage</h4><p>Circling the block repeatedly burns fuel for zero distance actually travelled.</p></div>
+      <div class="problem-card"><i class="fa-solid fa-ban"></i><h4>Illegal Parking</h4><p>Without visible legal options, drivers default to footpaths, corners and no-parking zones.</p></div>
+      <div class="problem-card"><i class="fa-solid fa-smog"></i><h4>Air Pollution</h4><p>Idling engines while searching add directly to urban emissions.</p></div>
+      <div class="problem-card"><i class="fa-solid fa-hourglass-half"></i><h4>Time Wastage</h4><p>Minutes lost per trip multiply into hours lost per week for daily commuters.</p></div>
+      <div class="problem-card"><i class="fa-solid fa-face-tired"></i><h4>Stress for Drivers</h4><p>Uncertainty over finding a spot adds anxiety to every single journey.</p></div>
+      <div class="problem-card"><i class="fa-solid fa-warehouse"></i><h4>Limited Parking Space</h4><p>Urban land is scarce, and existing lots are rarely used to full capacity.</p></div>
+      <div class="problem-card"><i class="fa-solid fa-clipboard-list"></i><h4>Poor Parking Management</h4><p>Most lots still track occupancy manually, with no live data for drivers outside.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. SOLUTION / HOW IT WORKS ============ -->
+<section class="section" id="solution">
+  <div class="container">
+    <p class="section-eyebrow">03 — The solution</p>
+    <h2 class="section-title">Six steps from search to parked</h2>
+
+    <div class="timeline">
+      <div class="timeline-step">
+        <div class="step-marker">1</div>
+        <div class="step-body"><i class="fa-solid fa-magnifying-glass"></i><h4>Search Location</h4><p>Enter your city and destination area.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-marker">2</div>
+        <div class="step-body"><i class="fa-solid fa-square-parking"></i><h4>View Available Parking</h4><p>See live slot counts, pricing and distance nearby.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-marker">3</div>
+        <div class="step-body"><i class="fa-solid fa-hand-pointer"></i><h4>Select Parking Slot</h4><p>Pick the lot that fits your vehicle and budget.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-marker">4</div>
+        <div class="step-body"><i class="fa-solid fa-calendar-check"></i><h4>Book Slot</h4><p>Confirm date, time and duration in one form.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-marker">5</div>
+        <div class="step-body"><i class="fa-solid fa-diamond-turn-right"></i><h4>Navigate to Parking</h4><p>Follow turn-by-turn directions straight to the lot.</p></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-marker">6</div>
+        <div class="step-body"><i class="fa-solid fa-circle-check"></i><h4>Park Vehicle</h4><p>Pull in, scan in if required, and you're done.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. FIND PARKING (SEARCH) ============ -->
+<section class="section section-alt" id="find-parking">
+  <div class="container">
+    <p class="section-eyebrow">04 — Try it</p>
+    <h2 class="section-title">Find a parking spot right now</h2>
+    <p class="section-lede">This is a working demo — it searches a sample dataset covering seven cities entirely in your browser.</p>
+
+    <form class="search-panel glass-card" id="searchForm">
+      <div class="field">
+        <label for="city">City</label>
+        <select id="city" required>
+          <option value="" disabled selected>Select city</option>
+          <option>Ahmedabad</option>
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>Bengaluru</option>
+          <option>Hyderabad</option>
+          <option>Pune</option>
+          <option>Jaipur</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="area">Area</label>
+        <input type="text" id="area" placeholder="e.g. City Centre, Station Road">
+      </div>
+
+      <div class="field">
+        <label for="vehicleType">Vehicle Type</label>
+        <select id="vehicleType">
+          <option value="Car">Car</option>
+          <option value="Bike">Bike</option>
+          <option value="EV">EV</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="searchDate">Date</label>
+        <input type="date" id="searchDate">
+      </div>
+
+      <div class="field">
+        <label for="searchTime">Time</label>
+        <input type="time" id="searchTime">
+      </div>
+
+      <button type="submit" class="btn btn-primary search-btn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </form>
+
+    <div class="results-toolbar" id="resultsToolbar" hidden>
+      <p id="resultsCount"></p>
+      <div class="toolbar-actions">
+        <label class="toggle-field">
+          <input type="checkbox" id="availableOnly">
+          Show available only
+        </label>
+        <button type="button" class="btn btn-ghost" id="sortNearestBtn"><i class="fa-solid fa-location-dot"></i> Sort by nearest</button>
+      </div>
+    </div>
+
+    <div class="parking-results" id="parkingResults"></div>
+
+    <div class="glass-card search-map" id="searchMapCard" hidden>
+      <div class="map-header">
+        <span>Search map — parking availability shown by city</span>
+      </div>
+      <div class="map-wrapper">
+        <div id="searchMap"></div>
+      </div>
+      <p class="map-status" id="searchMapStatus">Search for a city and area, then view the parking lots directly on the map.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. BOOKING (rendered as modal by JS) ============ -->
+<div class="modal-backdrop" id="bookingModal" hidden>
+  <div class="modal glass-card" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <button class="modal-close" id="closeBooking" aria-label="Close booking form"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="bookingTitle"><i class="fa-solid fa-ticket"></i> Book Parking Slot</h3>
+    <p class="modal-lot-name" id="modalLotName"></p>
+
+    <form id="bookingForm" class="booking-form">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" required placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="mobile">Mobile Number</label>
+        <input type="tel" id="mobile" required placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10">
+      </div>
+      <div class="field">
+        <label for="vehicleNumber">Vehicle Number</label>
+        <input type="text" id="vehicleNumber" required placeholder="e.g. GJ01AB1234" style="text-transform:uppercase">
+      </div>
+      <div class="field">
+        <label for="bookVehicleType">Vehicle Type</label>
+        <select id="bookVehicleType">
+          <option>Car</option>
+          <option>Bike</option>
+          <option>EV</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Parking Location</label>
+        <input type="text" id="bookLocation" readonly>
+      </div>
+      <div class="field">
+        <label for="bookDate">Date</label>
+        <input type="date" id="bookDate" required>
+      </div>
+      <div class="field">
+        <label for="bookTime">Time</label>
+        <input type="time" id="bookTime" required>
+      </div>
+      <div class="field">
+        <label for="duration">Duration (hours)</label>
+        <input type="number" id="duration" min="1" max="24" value="2" required>
+      </div>
+      <div class="field field-wide">
+        <label>Payment Method</label>
+        <div class="payment-options">
+          <label><input type="radio" name="payment" value="UPI" checked> UPI</label>
+          <label><input type="radio" name="payment" value="Card"> Card</label>
+          <label><input type="radio" name="payment" value="Cash"> Cash on arrival</label>
+        </div>
+      </div>
+
+      <div class="estimate-line field-wide">
+        <span>Estimated cost</span>
+        <strong id="estimateCost">₹0</strong>
+      </div>
+
+      <p class="form-error" id="bookingError" hidden></p>
+
+      <button type="submit" class="btn btn-primary field-wide"><i class="fa-solid fa-lock"></i> Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+<!-- Success popup -->
+<div class="modal-backdrop" id="successModal" hidden>
+  <div class="modal glass-card success-modal" role="dialog" aria-modal="true">
+    <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <h3>Parking Slot Booked Successfully!</h3>
+    <div class="success-details">
+      <div><span>Booking ID</span><strong id="outBookingId"></strong></div>
+      <div><span>Booking Time</span><strong id="outBookingTime"></strong></div>
+      <div><span>Estimated Cost</span><strong id="outBookingCost"></strong></div>
+    </div>
+    <button class="btn btn-primary" id="closeSuccess">Done</button>
+  </div>
+</div>
+
+<!-- ============ 7. DASHBOARD ============ -->
+<section class="section" id="dashboard">
+  <div class="container">
+    <p class="section-eyebrow">05 — Live view</p>
+    <h2 class="section-title">City-wide slot dashboard</h2>
+    <p class="section-lede">A snapshot of occupancy across every connected lot, updated as bookings come in.</p>
+
+    <div class="dashboard-grid">
+      <div class="glass-card dash-card">
+        <span class="dash-icon"><i class="fa-solid fa-square-parking"></i></span>
+        <span class="dash-num" id="dashTotal">0</span>
+        <span class="dash-label">Total Parking Slots</span>
+      </div>
+      <div class="glass-card dash-card dash-available">
+        <span class="dash-icon"><i class="fa-solid fa-circle-check"></i></span>
+        <span class="dash-num" id="dashAvailable">0</span>
+        <span class="dash-label">Available Slots</span>
+      </div>
+      <div class="glass-card dash-card dash-occupied">
+        <span class="dash-icon"><i class="fa-solid fa-car"></i></span>
+        <span class="dash-num" id="dashOccupied">0</span>
+        <span class="dash-label">Occupied Slots</span>
+      </div>
+      <div class="glass-card dash-card dash-reserved">
+        <span class="dash-icon"><i class="fa-solid fa-clock"></i></span>
+        <span class="dash-num" id="dashReserved">0</span>
+        <span class="dash-label">Reserved Slots</span>
+      </div>
+    </div>
+
+    <div class="glass-card progress-panel">
+      <div class="progress-row">
+        <div class="progress-label"><span>Available</span><span id="pctAvailable">0%</span></div>
+        <div class="progress-track"><div class="progress-fill fill-available" id="barAvailable"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>Occupied</span><span id="pctOccupied">0%</span></div>
+        <div class="progress-track"><div class="progress-fill fill-occupied" id="barOccupied"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>Reserved</span><span id="pctReserved">0%</span></div>
+        <div class="progress-track"><div class="progress-fill fill-reserved" id="barReserved"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. BENEFITS ============ -->
+<section class="section section-alt" id="benefits">
+  <div class="container">
+    <p class="section-eyebrow">06 — Benefits</p>
+    <h2 class="section-title">What changes when parking is visible</h2>
+
+    <div class="benefit-grid">
+      <div class="benefit-card"><i class="fa-solid fa-clock"></i><h4>Saves Time</h4><p>Drive straight to an open slot instead of circling.</p></div>
+      <div class="benefit-card"><i class="fa-solid fa-gas-pump"></i><h4>Saves Fuel</h4><p>Fewer wasted kilometres searching for space.</p></div>
+      <div class="benefit-card"><i class="fa-solid fa-leaf"></i><h4>Reduces Pollution</h4><p>Less idling and circling means fewer emissions.</p></div>
+      <div class="benefit-card"><i class="fa-solid fa-road"></i><h4>Reduces Traffic</h4><p>Fewer search-vehicles clogging city streets.</p></div>
+      <div class="benefit-card"><i class="fa-solid fa-chart-line"></i><h4>Better Management</h4><p>Operators see real occupancy trends, not guesses.</p></div>
+      <div class="benefit-card"><i class="fa-solid fa-city"></i><h4>Smart City Development</h4><p>Feeds real data into wider urban planning.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. FUTURE SCOPE ============ -->
+<section class="section" id="future">
+  <div class="container">
+    <p class="section-eyebrow">07 — Roadmap</p>
+    <h2 class="section-title">Where this goes next</h2>
+
+    <div class="future-grid">
+      <div class="future-card"><i class="fa-solid fa-brain"></i><h4>AI Parking Prediction</h4><p>Forecast availability before you even start searching.</p></div>
+      <div class="future-card"><i class="fa-solid fa-satellite-dish"></i><h4>IoT Sensor Integration</h4><p>Live occupancy from physical sensors in every bay.</p></div>
+      <div class="future-card"><i class="fa-solid fa-location-crosshairs"></i><h4>GPS Navigation</h4><p>Turn-by-turn routing straight to your reserved slot.</p></div>
+      <div class="future-card"><i class="fa-solid fa-map-location-dot"></i><h4>Google Maps Integration</h4><p>See lots layered directly on a familiar map.</p></div>
+      <div class="future-card"><i class="fa-solid fa-qrcode"></i><h4>QR Code Entry</h4><p>Scan-in, scan-out at gated lots — no ticket needed.</p></div>
+      <div class="future-card"><i class="fa-solid fa-credit-card"></i><h4>Online Payment Gateway</h4><p>Pay in advance, skip the barrier queue.</p></div>
+      <div class="future-card"><i class="fa-solid fa-charging-station"></i><h4>EV Charging Stations</h4><p>Filter for and reserve slots with charging points.</p></div>
+      <div class="future-card"><i class="fa-solid fa-camera"></i><h4>ANPR</h4><p>Automatic number-plate recognition for gateless entry.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. CONTACT ============ -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <p class="section-eyebrow">08 — Contact</p>
+    <h2 class="section-title">Talk to the team</h2>
+
+    <div class="contact-grid">
+      <form class="glass-card contact-form" id="contactForm">
+        <div class="field">
+          <label for="cName">Name</label>
+          <input type="text" id="cName" required>
+        </div>
+        <div class="field">
+          <label for="cEmail">Email</label>
+          <input type="email" id="cEmail" required>
+        </div>
+        <div class="field">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary field-wide"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        <p class="form-success" id="contactSuccess" hidden><i class="fa-solid fa-circle-check"></i> Message sent — we'll get back to you soon.</p>
+      </form>
+
+      <div class="contact-side">
+        <div class="glass-card map-card">
+          <div class="map-header">
+            <span>Live visitor location</span>
+            <button type="button" class="btn btn-ghost" id="locateBtn"><i class="fa-solid fa-location-crosshairs"></i> Locate Me</button>
+          </div>
+          <div class="map-wrapper">
+            <div id="userMap"></div>
+          </div>
+          <p class="map-status" id="mapStatus">Allow location access to see your current position on the map.</p>
+          <p class="map-info" id="mapInfo"></p>
+        </div>
+        <div class="glass-card contact-details">
+          <p><i class="fa-solid fa-envelope"></i> hello@smartparkingfinder.in</p>
+          <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fa-solid fa-location-dot"></i> Navrangpura, Ahmedabad, Gujarat, India</p>
+        </div>
+        <div class="social-icons">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark"><i class="fa-solid fa-square-parking"></i></span>
+      <span class="brand-text">Smart<em>Parking</em></span>
+    </div>
+    <p class="footer-note">College TechCast demo project — built with HTML, CSS &amp; JavaScript only, no backend.</p>
+    <p class="footer-time" id="footerClock"></p>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
+<script src="script.js" defer></script>
+</body>
+</html>
